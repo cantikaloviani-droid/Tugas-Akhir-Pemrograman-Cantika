@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Mahasiswa - Pemrograman Web Dasar</title>
+    <!-- Menghubungkan CSS Eksternal (Pertemuan 10) -->
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+    <!-- Header Menggunakan ID (Pertemuan 11) -->
+    <div id="header-utama">
+        <h1>UNIVERSITAS INDRAPRASTA PGRI (UNINDRA)</h1>
+        <p><i>Jl. Nangka No. 58 Tanjung Barat - Jakarta Selatan</i></p>
+    </div>
+
+    <!-- Menu Navigasi Antar Halaman (Pertemuan 3 & 10) -->
+    <div id="navigasi">
+        <a href="index.html">Beranda & Biodata</a>
+        <a href="kalkulator.html">Kalkulator & Logika JS</a>
+    </div>
+
+    <div class="container">
+        <!-- Formatting & List (Pertemuan 2 & 3) -->
+        <h2 class="judul-section">1. Pengenalan Mata Kuliah</h2>
+        <div class="kotak-materi">
+            <p>Selamat datang di proyek akhir <b>Pemrograman Web Dasar</b>. Website ini dibangun menggunakan <u>HTML5</u>, <i>CSS Eksternal</i>, dan <b>JavaScript</b>.</p>
+            <p>Materi yang diterapkan meliputi:</p>
+            <ol type="1">
+                <li>Struktur Dasar HTML, List, dan Hyperlink</li>
+                <li>Styling dengan External CSS, ID, dan Class</li>
+                <li>Interaktivitas JavaScript (Percabangan, Perulangan, dan Validasi Form)</li>
+            </ol>
+        </div>
+
+        <!-- Tabel dengan CSS (Pertemuan 10) -->
+        <h2 class="judul-section">2. Jadwal Perkuliahan Semester Ini</h2>
+        <table>
+            <tr>
+                <th>No</th>
+                <th>Kode MK</th>
+                <th>Mata Kuliah</th>
+                <th>Hari</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>PWD01</td>
+                <td>Pemrograman Web Dasar</td>
+                <td>Senin</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>SD02</td>
+                <td>Struktur Data</td>
+                <td>Rabu</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>BD03</td>
+                <td>Basis Data</td>
+                <td>Jumat</td>
+            </tr>
+        </table>
+
+        <!-- Event MouseOver / MouseOut (Pertemuan 12 & 15) -->
+        <h2 class="judul-section">3. Interaksi Warna Background (Event JS)</h2>
+        <p>Arahkan kursor mouse ke tombol di bawah untuk mengubah warna latar halaman:</p>
+        <input type="button" class="btn" value="Ubah Hijau Muda" 
+               onmouseover="document.body.style.backgroundColor='#c8e6c9'" 
+               onmouseout="document.body.style.backgroundColor='#d0e4fe'">
+
+        <!-- Form Biodata & Validasi JavaScript (Pertemuan 1, 11, & 15) -->
+        <h2 class="judul-section" style="margin-top: 25px;">4. Form Input Biodata Mahasiswa</h2>
+        <form name="formBiodata" onsubmit="return validasiForm()">
+            <label><b>NPM (12 Digit Angka):</b></label><br>
+            <input type="text" id="npm" placeholder="Contoh: 202543500123"><br>
+
+            <label><b>Nama Lengkap:</b></label><br>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda"><br>
+
+            <label><b>Jenis Kelamin:</b></label><br>
+            <select id="jk">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select><br>
+
+            <label><b>Alamat:</b></label><br>
+            <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea><br>
+
+            <input type="submit" class="btn" value="SIMPAN DATA">
+            <input type="reset" class="btn" value="BATAL" style="background-color: #777;">
+        </form>
+
+        <!-- Tempat Menampilkan Hasil Input -->
+        <div id="hasil-biodata" class="kotak-materi" style="display:none; margin-top:15px;"></div>
+    </div>
+
+    <div id="footer">
+        <p>&copy; 2026 Proyek Akhir Pemrograman Web Dasar</p>
+    </div>
+
+    <!-- JavaScript Validasi Form (Pertemuan 15) -->
+    <script>
+        function validasiForm() {
+            var npm = document.getElementById("npm").value;
+            var nama = document.getElementById("nama").value;
+            var jk = document.getElementById("jk").value;
+            var alamat = document.getElementById("alamat").value;
+
+            if (nama.length == 0) {
+                alert("Anda belum memasukkan nama!");
+                document.getElementById("nama").focus();
+                return false;
+            }
+
+            if (npm.length == 0 || isNaN(npm)) {
+                alert("NPM wajib diisi dan harus berupa angka!");
+                document.getElementById("npm").focus();
+                return false;
+            }
+
+            // Menampilkan output ke halaman HTML
+            var kotakHasil = document.getElementById("hasil-biodata");
+            kotakHasil.style.display = "block";
+            kotakHasil.innerHTML = "<h3>Data Mahasiswa Berhasil Disimpan:</h3>" +
+                                   "<ul>" +
+                                   "<li><b>NPM:</b> " + npm + "</li>" +
+                                   "<li><b>Nama:</b> " + nama + "</li>" +
+                                   "<li><b>Jenis Kelamin:</b> " + jk + "</li>" +
+                                   "<li><b>Alamat:</b> " + alamat + "</li>" +
+                                   "</ul>";
+            alert("Data berhasil disimpan!");
+            return false; // Mencegah reload halaman
+        }
+    </script>
+</body>
+</html>

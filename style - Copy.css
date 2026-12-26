@@ -1,0 +1,114 @@
+/* Pengaturan Umum & Tag Selector (Pertemuan 10) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #d0e4fe;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+/* ID Selector (Pertemuan 11) */
+#header-utama {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-bottom: 5px solid orange;
+}
+
+#navigasi {
+    background-color: #00509e;
+    text-align: center;
+    padding: 12px;
+}
+
+/* Hyperlink CSS (Pertemuan 10) */
+#navigasi a:link, #navigasi a:visited {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 15px;
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+
+#navigasi a:hover {
+    background-color: orange;
+    color: #003366;
+}
+
+/* Class Selector (Pertemuan 11) */
+.container {
+    width: 85%;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #a9a9a9;
+    border-radius: 8px;
+}
+
+.kotak-materi {
+    background-color: #fffde7;
+    border: 1px solid #a9a9a9;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.judul-section {
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 5px;
+}
+
+/* Mempercantik Table (Pertemuan 10) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+table, th, td {
+    border: 1px solid green;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: green;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f9f2;
+}
+
+/* Form & Tombol */
+input[type="text"], input[type="number"], select, textarea {
+    width: 95%;
+    padding: 8px;
+    margin: 5px 0 12px 0;
+    border: 1px solid #888;
+}
+
+.btn {
+    background-color: #00509e;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: orange;
+    color: black;
+}
+
+#footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #003366;
+    color: white;
+    margin-top: 30px;
+}
